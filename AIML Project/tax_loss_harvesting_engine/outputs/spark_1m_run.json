@@ -1,0 +1,15 @@
+{
+  "accounts": 1000000,
+  "lots": 4000000,
+  "orders": 5965528,
+  "harvested_loss": 6578427766.317464,
+  "trade_value": 106729974576.21986,
+  "wash_blocked": 366076,
+  "violations": 0,
+  "max_account_harvest": 92686.3386642903,
+  "elapsed_seconds": 27.15,
+  "partitions": 16,
+  "master": "local[*]",
+  "spark_version": "4.3.0",
+  "requested_accounts": 1000000
+}

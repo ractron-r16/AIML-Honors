@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compliance-validator"
+version = "1.0.0"
+description = "Wash-sale and order compliance validator for the tax-loss harvesting engine"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["pandas>=2.0", "numpy>=1.24"]
+
+[project.scripts]
+compliance-validator = "compliance_validator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

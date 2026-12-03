@@ -1,0 +1,14 @@
+{
+  "device": "mps",
+  "epochs": 60,
+  "n_train_accounts": 20000,
+  "n_test_accounts": 5000,
+  "initial_val_mse": 0.0001978654763661325,
+  "final_train_mse": 1.248263280467654e-06,
+  "final_val_mse": 1.4399729479919188e-06,
+  "test_mae_weights": 0.0008227708749473095,
+  "mean_utility_network": 0.017492543905973434,
+  "mean_utility_teacher": 0.017494158819317818,
+  "mean_utility_hold_target": 0.015307710506021976,
+  "mean_utility_hold_current": -0.04957959055900574
+}

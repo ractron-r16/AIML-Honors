@@ -1,0 +1,117 @@
+
+==============================================================================
+UNIT I - OOP, File I/O, Exceptions & Pandas
+==============================================================================
+[Tax Lot & Wash-Sale Evaluation] completed in 0.0018s
+[Rebalance Order Generation] completed in 0.0205s
+   account_id ticker      asset_class action  shares  trade_value  harvested_loss  wash_sale_flagged                reason
+0     ACC-101   ITOT        US_EQUITY    BUY   90.60      19796.0             0.0                  0   REBALANCE_TO_TARGET
+1     ACC-101   IXUS      INTL_EQUITY    BUY  170.07       9898.0             0.0                  0   REBALANCE_TO_TARGET
+2     ACC-101   SCHD  DIVIDEND_EQUITY    BUY   51.15       3959.2             0.0                  0   REBALANCE_TO_TARGET
+3     ACC-101    BND     FIXED_INCOME   SELL   40.92       3073.2             0.0                  0  REBALANCE_OVERWEIGHT
+4     ACC-101    VTI        US_EQUITY   SELL  100.00      21850.0          2650.0                  0      TAX_LOSS_HARVEST
+5     ACC-101   VXUS      INTL_EQUITY   SELL  150.00       8730.0           870.0                  0      TAX_LOSS_HARVEST
+6     ACC-102    BND     FIXED_INCOME    BUY   27.83       2089.8             0.0                  0   REBALANCE_TO_TARGET
+7     ACC-102   VXUS      INTL_EQUITY    BUY   59.85       3483.0             0.0                  0   REBALANCE_TO_TARGET
+8     ACC-102    VYM  DIVIDEND_EQUITY    BUY   18.00       1393.2             0.0                  0   REBALANCE_TO_TARGET
+9     ACC-102    VTI        US_EQUITY   HOLD    0.00          0.0             0.0                  1     WASH_SALE_BLOCKED
+10    ACC-102   SCHD  DIVIDEND_EQUITY   SELL   90.00       6966.0           414.0                  0      TAX_LOSS_HARVEST
+SQLite round-trip: lots = 5 | orders = 11 | orders for ACC-101 = 6
+WashSaleViolationError correctly raised for LOT-004 -> Wash-sale window active from 2026-11-15 (as of 2026-12-02)
+DataValidationError correctly raised -> 1 invalid holding record(s): ['LOT-002']
+[Tax Lot & Wash-Sale Evaluation] completed in 0.0026s
+
+Synthetic portfolio: 300 lots, 75 accounts, 141 harvestable, 34 wash-sale blocked
+
+==============================================================================
+UNIT III - Advanced NumPy, strides, ufuncs & Numba
+==============================================================================
+Replacement correlation matrix (300, 300) (ufunc.outer) matches np.corrcoef: True
+Replacement-eligible pairs: 11416; mean best replacement correlation: 0.962
+Numba @guvectorize wash mask matches reference: True (34 lots flagged)
+Loss buckets (array_split + take): [(0, 75, 432090.0), (1, 75, 57983.0), (2, 75, 0.0), (3, 75, 0.0)]
+Strided 21-day rolling vol windows (as_strided view): (232,)
+
+==============================================================================
+UNIT II - Patsy, statsmodels WLS & scikit-learn
+==============================================================================
+5-lot sample -> skipped - only 4 loss-making lots (< 30 needed)
+Formula: realised_alpha ~ tax_saving * liquidity_score + tracking_cost + dividend_at_risk
+OLS R2=0.9860  WLS R2=0.9934  n=175
+WLS params: {'Intercept': -653.3421, 'tax_saving': 0.5711, 'liquidity_score': 691.3663, 'tax_saving:liquidity_score': 0.4534, 'tracking_cost': -1.0653, 'dividend_at_risk': -1.0463}
+GridSearchCV: {"Ridge": {"best_params": {"alpha": 0.001}, "cv_rmse": 142.36471646812151}, "ElasticNet": {"best_params": {"alpha": 0.0001, "l1_ratio": 0.5}, "cv_rmse": 142.3621514496443}} -> selected ElasticNet
+ lambda  n_lots    tax_alpha  tax_alpha_pct  tracking_error
+    0.0     126 115438.95775        0.01819         0.00176
+    0.2     111 114125.06993        0.01799         0.00161
+    0.4     101 112984.28280        0.01781         0.00159
+    0.6      84 106865.35728        0.01684         0.00149
+    0.8      76 100471.38592        0.01584         0.00135
+    1.0      59  86761.71121        0.01367         0.00113
+    1.2      50  77452.62982        0.01221         0.00098
+    1.4      42  67905.45197        0.01070         0.00082
+    1.6      36  62955.50291        0.00992         0.00077
+    1.8      29  55281.57808        0.00871         0.00068
+    2.0      24  50266.16214        0.00792         0.00063
+    2.2      21  46431.52507        0.00732         0.00061
+    2.4      14  38831.20403        0.00612         0.00056
+    2.6      11  34285.69668        0.00540         0.00053
+    2.8      10  33265.04827        0.00524         0.00052
+    3.0       8  32413.46461        0.00511         0.00052
+
+==============================================================================
+UNIT IV - Structured arrays, @njit, HDF5/PyTables & visualisation
+==============================================================================
+Ledger dtype: ('snapshot_date', 'account_id', 'lot_id', 'market_value', 'harvestable_loss', 'tax_alpha', 'wash_flag') | rows: 3600
+Storage verification: {"rows": 3600, "pytables_roundtrip": true, "h5py_roundtrip": true, "memmap_roundtrip": true, "pytables_readable_by_h5py": true, "pytables_query_rows": 14, "pytables_query_expected": 14, "files": ["ledger_pytables.h5", "ledger_h5py.h5", "ledger_snapshot.dat"]}
+@njit after-tax simulation: {"n_years": 5, "initial_value": 6344757.1626, "pre_tax_terminal": 8899390.6138, "after_tax_no_harvest": 8299881.9211, "after_tax_with_harvest": 8378162.7645, "tax_alpha_from_harvest": 78280.8433, "after_tax_return_no_harvest": 0.0552, "after_tax_return_with_harvest": 0.0572}
+Saved: /home/claude/tlh/outputs/efficient_frontier.png /home/claude/tlh/outputs/tax_alpha_attribution.png
+
+==============================================================================
+UNIT V - PySpark mapInPandas, compliance .whl & PyTorch network
+==============================================================================
+compliance_validator v1.0.0: engine orders -> 0 violations; injected bad orders -> ['REPURCHASE_IN_WINDOW', 'WASH_SALE_WINDOW']
+Spark mapInPandas over 200,000 simulated accounts (generated per batch, never fully in memory)...
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+Picked up JAVA_TOOL_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:-UseBASE64Intrinsics
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/02 23:23:34 WARN Utils: Your hostname, vm, resolves to a loopback address: 127.0.0.1; using 192.0.2.2 instead (on interface eth0)
+26/12/02 23:23:34 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/02 23:23:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                          (0 + 1) / 8][Stage 0:>                                                          (0 + 2) / 8][Stage 0:=======>                                                   (1 + 1) / 8][Stage 0:==============>                                            (2 + 1) / 8][Stage 0:======================>                                    (3 + 1) / 8][Stage 0:=============================>                             (4 + 1) / 8][Stage 0:====================================>                      (5 + 1) / 8][Stage 0:============================================>              (6 + 1) / 8][Stage 0:===================================================>       (7 + 1) / 8]                                                                                {
+  "accounts": 200000,
+  "lots": 800000,
+  "orders": 1193555,
+  "harvested_loss": 1319108979.732517,
+  "trade_value": 21342430323.61247,
+  "wash_blocked": 73437,
+  "violations": 0,
+  "max_account_harvest": 87136.90300819321,
+  "elapsed_seconds": 11.59,
+  "partitions": 8,
+  "master": "local[*]",
+  "spark_version": "4.3.0",
+  "requested_accounts": 200000
+}
+Training PyTorch allocation network...
+{
+  "device": "cpu",
+  "epochs": 60,
+  "n_train_accounts": 20000,
+  "n_test_accounts": 5000,
+  "initial_val_mse": 0.0001978654763661325,
+  "final_train_mse": 1.1688190974382452e-06,
+  "final_val_mse": 2.1121725239936495e-06,
+  "test_mae_weights": 0.0010351745877414942,
+  "mean_utility_network": 0.017491871491074562,
+  "mean_utility_teacher": 0.017494158819317818,
+  "mean_utility_hold_target": 0.015307710506021976,
+  "mean_utility_hold_current": -0.04957959055900574
+}
+
+==============================================================================
+DONE - outputs written to /home/claude/tlh/outputs
+==============================================================================

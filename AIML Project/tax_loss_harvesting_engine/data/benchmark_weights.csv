@@ -1,0 +1,5 @@
+asset_class,target_weight,dividend_yield
+US_EQUITY,0.50,0.015
+INTL_EQUITY,0.25,0.028
+FIXED_INCOME,0.15,0.036
+DIVIDEND_EQUITY,0.10,0.034

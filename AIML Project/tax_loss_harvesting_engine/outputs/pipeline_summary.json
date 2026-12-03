@@ -1,0 +1,95 @@
+{
+  "pandas_engine": {
+    "lots": 5,
+    "orders": 11,
+    "harvestable_loss": 3933.999999999999
+  },
+  "numpy_numba": {
+    "corr_matches_numpy": true,
+    "numba_matches_reference": true,
+    "flagged": 34
+  },
+  "statistical_model": {
+    "status": "fitted",
+    "n_obs": 175,
+    "formula": "realised_alpha ~ tax_saving * liquidity_score + tracking_cost + dividend_at_risk",
+    "ols_r2": 0.9860354028384303,
+    "wls_r2": 0.9933785587006954,
+    "wls_params": {
+      "Intercept": -653.3421152197108,
+      "tax_saving": 0.571130623707462,
+      "liquidity_score": 691.3662915140666,
+      "tax_saving:liquidity_score": 0.45338005153930516,
+      "tracking_cost": -1.0652992297412125,
+      "dividend_at_risk": -1.0462733163223967
+    },
+    "grid_search": {
+      "Ridge": {
+        "best_params": {
+          "alpha": 0.001
+        },
+        "cv_rmse": 142.36471646812112
+      },
+      "ElasticNet": {
+        "best_params": {
+          "alpha": 0.0001,
+          "l1_ratio": 0.5
+        },
+        "cv_rmse": 142.3621514496443
+      }
+    },
+    "selected_model": "ElasticNet"
+  },
+  "storage_sim_viz": {
+    "storage": {
+      "rows": 3600,
+      "pytables_roundtrip": true,
+      "h5py_roundtrip": true,
+      "memmap_roundtrip": true,
+      "pytables_readable_by_h5py": true,
+      "pytables_query_rows": 14,
+      "pytables_query_expected": 14,
+      "files": [
+        "ledger_pytables.h5",
+        "ledger_h5py.h5",
+        "ledger_snapshot.dat"
+      ]
+    },
+    "simulation": {
+      "n_years": 5,
+      "initial_value": 6344757.162595179,
+      "pre_tax_terminal": 8899390.613806147,
+      "after_tax_no_harvest": 8299881.921130394,
+      "after_tax_with_harvest": 8378162.764478104,
+      "tax_alpha_from_harvest": 78280.84334771056,
+      "after_tax_return_no_harvest": 0.05519173740257588,
+      "after_tax_return_with_harvest": 0.05717469157226307
+    },
+    "plots": [
+      "efficient_frontier.png",
+      "tax_alpha_attribution.png"
+    ]
+  },
+  "compliance_validator": {
+    "version": "1.0.0",
+    "engine_violations": 0,
+    "injected_caught": [
+      "REPURCHASE_IN_WINDOW",
+      "WASH_SALE_WINDOW"
+    ]
+  },
+  "pytorch_network": {
+    "device": "mps",
+    "epochs": 60,
+    "n_train_accounts": 20000,
+    "n_test_accounts": 5000,
+    "initial_val_mse": 0.0001978654763661325,
+    "final_train_mse": 1.248263280467654e-06,
+    "final_val_mse": 1.4399729479919188e-06,
+    "test_mae_weights": 0.0008227708749473095,
+    "mean_utility_network": 0.017492543905973434,
+    "mean_utility_teacher": 0.017494158819317818,
+    "mean_utility_hold_target": 0.015307710506021976,
+    "mean_utility_hold_current": -0.04957959055900574
+  }
+}
